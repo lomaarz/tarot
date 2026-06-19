@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar Senha - Tarot Místico</title>
+    <link rel="stylesheet" href="reset.css">
+    <link rel="stylesheet" href="tarot.css">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            background-color: #1a0933;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .container-login {
+            display: block;
+            min-height: 70vh;
+            padding: 40px 20px;
+        }
+
+        .box-login {
+            max-width: 420px;
+            margin: 40px auto;
+            padding: 40px 35px;
+            background: linear-gradient(135deg, #2d1254 0%, #1e0b3a 100%);
+            border-radius: 16px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            color: #ffffff;
+        }
+        
+        .box-login h2 {
+            text-align: center;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            color: #d4af37;
+            text-transform: uppercase;
+        }
+
+        .form-grupo {
+            margin-bottom: 22px;
+        }
+        
+        .form-grupo input {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 15px;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .form-grupo input:focus {
+            outline: none;
+            border-color: #d4af37;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.2);
+        }
+
+        .container-btn-ok {
+            display: block;
+            text-align: right;
+            margin-top: 10px;
+        }
+
+        .btn-ok {
+            padding: 10px 35px;
+            background: #826227;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            transition: background 0.3s ease;
+        }
+
+        .btn-ok:hover {
+            background: #9c7731;
+        }
+        
+        .links-alternativos {
+            margin-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+        }
+        
+        .links-alternativos a {
+            display: block;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+        
+        .links-alternativos a:hover {
+            color: #d4af37;
+        }
+
+        .texto-ajuda {
+            display: block;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="caixa">
+            <h1><img src="logotarot.png" alt="Logo Tarot Místico" width="300" height="300"></h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="consultas.html">Consultas</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container-login">
+        <section class="box-login">
+            <h2>Recuperar</h2>
+            <p class="texto-ajuda">Digite o seu email</p>
+            <form id="formRecuperar">
+                <div class="form-grupo">
+                    <input type="email" placeholder="seu@email.com" required>
+                </div>
+                <div class="container-btn-ok">
+                    <button type="submit" class="btn-ok">OK</button>
+                </div>
+            </form>
+            <div class="links-alternativos">
+                <a href="login.html">Voltar para o Login</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <img src="logotarot.png" alt="Logo Tarot Místico">
+        <p class="copyright">© Copyright Tarot Místico - 2026</p>
+    </footer>
+
+    <script>
+        document.getElementById("formRecuperar").addEventListener("submit", (e) => {
+            e.preventDefault();
+            alert("Se o e-mail estiver cadastrado, as instruções de recuperação foram enviadas!");
+            window.location.href = "login.html";
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="links-alternativos">
+    <a href="#" onclick="alternarTela('recuperar')">- Esqueci minha senha</a>
+    <a href="cadastro.html">- Criar conta</a>
+</div>
+</div>
+
+<div id="tela-recuperar" class="card-login escondido">
+<h2>Recuperar Senha</h2>
+<form onsubmit="event.preventDefault(); alert('Se o e-mail existir no sistema, você receberá instruções de recuperação.'); alternarTela('login');">
+    <div class="campo">
+        <label for="recuperar-email">Digite o seu E-mail</label>
+        <input type="email" id="recuperar-email" placeholder="seu-email@exemplo.com" required>
+    </div>
+    <button type="submit" class="btn-ok">Enviar Código</button>
+</form>
+    
+    <div class="links-alternativos">
+<a href="#" onclick="alternarTela('login')">← Voltar para o Login</a>
+</div>
+
+
+
+<script>
+function alternarTela(tela) {
+    document.getElementById('tela-login').classList.add('escondido');
+    document.getElementById('tela-recuperar').classList.add('escondido');
+
+    if (tela === 'login') {
+        document.getElementById('tela-login').classList.remove('escondido');
+    } else if (tela === 'recuperar') {
+        document.getElementById('tela-recuperar').classList.remove('escondido');
+    }
+}
+</script>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - Tarot Místico</title>
+    <link rel="stylesheet" href="reset.css">
+    <link rel="stylesheet" href="tarot.css">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Biblioteca do Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        body {
+            background-color: #1a0933;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .container-login {
+            display: block;
+            min-height: 70vh;
+            padding: 40px 20px;
+        }
+
+        .box-login {
+            max-width: 420px;
+            margin: 40px auto;
+            padding: 40px 35px;
+            background: linear-gradient(135deg, #2d1254 0%, #1e0b3a 100%);
+            border-radius: 16px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            color: #ffffff;
+        }
+        
+        .box-login h2 {
+            text-align: center;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            color: #d4af37;
+            text-transform: uppercase;
+        }
+
+        .form-grupo {
+            margin-bottom: 22px;
+        }
+        
+        .form-grupo label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+        }
+        
+        .form-grupo input {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 15px;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .form-grupo input:focus {
+            outline: none;
+            border-color: #d4af37;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.2);
+        }
+        
+        .container-btn-ok {
+            display: block;
+            text-align: right;
+            margin-top: 10px;
+        }
+
+        .btn-ok {
+            padding: 10px 35px;
+            background: #826227;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            transition: background 0.3s ease;
+        }
+
+        .btn-ok:hover {
+            background: #9c7731;
+        }
+        
+        .links-alternativos {
+            margin-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+        }
+        
+        .links-alternativos a {
+            display: block;
+            margin-bottom: 12px;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 400;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .links-alternativos a:hover {
+            color: #d4af37;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="caixa">
+            <h1><img src="logotarot.png" alt="Logo Tarot Místico" width="300" height="300"></h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="produto.html">Produtos</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container-login">
+        <section class="box-login">
+            <h2>Criar Conta</h2>
+            <form id="formCadastro">
+                <div class="form-grupo">
+                    <label>NOME:</label>
+                    <input type="text" id="cad-nome" placeholder="Seu nome completo" required>
+                </div>
+                <div class="form-grupo">
+                    <label>EMAIL:</label>
+                    <input type="email" id="cad-email" placeholder="Seu melhor e-mail" required>
+                </div>
+                <div class="form-grupo">
+                    <label>CPF:</label>
+                    <input type="text" id="cad-cpf" placeholder="Digite o seu CPF" required>
+                </div>
+                <div class="form-grupo">
+                    <label>TELEFONE:</label>
+                    <input type="tel" id="cad-telefone" placeholder="(00) 00000-0000" required>
+                </div>
+                <div class="form-grupo">
+                    <label>SENHA:</label>
+                    <input type="password" id="cad-senha" placeholder="Crie uma senha" required>
+                </div>
+                <div class="form-grupo">
+                    <label>REPITA A SENHA:</label>
+                    <input type="password" id="cad-confirmarSenha" placeholder="Confirme a senha" required>
+                </div>
+                <div class="container-btn-ok">
+                    <button type="submit" class="btn-ok">OK</button>
+                </div>
+            </form>
+            <div class="links-alternativos">
+                <a href="login.html">Já tem uma conta? Voltar para o Login</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <img src="logotarot.png" alt="Logo Tarot Místico">
+        <p class="copyright">© Copyright Tarot Místico - 2026</p>
+    </footer>
+
+    <script src="https://supabase.com/dashboard/project/..."></script>
+    <script>
+        const SUPABASE_URL = "https://ofrpawsmltxmfesbgecv.supabase.co";
+        const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9mcnBhd3NtbHR4bWZlc2JnZWN2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY4NjYwMjIsImV4cCI6MjA5MjQ0MjAyMn0.4ftOG-eQX0gl_M2LX_XWCChj9ZAXsKc6OrUV_ScXyeU";
+        const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        const formCadastro = document.getElementById('formCadastro');
+        const btnSubmit = formCadastro.querySelector('.btn-ok');
+
+        formCadastro.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    // Pegando as senhas com os IDs corretos do HTML
+    const senha = document.getElementById('cad-senha').value;
+    const reSenha = document.getElementById('cad-confirmarSenha').value;
+
+    // Condicional corrigida (com o 'if' no lugar certo)
+    if (senha !== reSenha) {
+        alert("Atenção: As senhas informadas não coincidem!");
+        return;
+    }
+            btnSubmit.disabled = true;
+            btnSubmit.innerText = "Cadastrando...";
+
+            const nomeCompleto = document.getElementById('cad-nome').value;
+            const emailContato = document.getElementById('cad-email').value;
+            const telefoneContato = document.getElementById('cad-telefone').value;
+            const cpfContato = document.getElementById('cad-cpf').value;
+            const senhaContato = document.getElementById('cad-senha').value;
+
+            try {
+                const { data, error } = await _supabase
+                    .from('cadastro') 
+                    .insert([
+                        { 
+                            nome: nomeCompleto, 
+                            email: emailContato, 
+                            telefone: telefoneContato,
+                            cpf: cpfContato,
+                            senha: senhaContato
+                        }
+                    ])
+                    .select();
+
+                if (error) {
+                    console.error(error);
+                    alert(`Erro do Supabase: ${error.message}`);
+                    return;
+                }
+
+                alert('Cadastro realizado com sucesso!');
+                formCadastro.reset();
+                window.location.href = "login.html"; // Redireciona para a página de login separada
+
+            } catch (err) {
+                alert('Erro inesperado: ' + err.message);
+            } finally {
+                btnSubmit.disabled = false;
+                btnSubmit.innerText = "Finalizar Cadastro";
+            }
+        });
+    </script>
+</body>
+</html>

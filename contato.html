@@ -1,0 +1,423 @@
+<!--<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Contato - Tarot Místico</title>
+
+    888		<link rel="stylesheet" href="reset.css">  888
+    <link rel="stylesheet" href="tarot.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="caixa">
+            <h1><img src="logotarot.png" alt="Logo Tarot Místico" width="300" height="300"></h1>
+
+            <nav>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="consultas.html">Consultas</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <form id="lpForm">
+
+            <label for="nomesobrenome">Nome e Sobrenome</label>
+            <input type="text" id="nomesobrenome" class="input-padrao" required>
+
+            <label for="email">E-mail</label>
+            <input type="email" id="email" class="input-padrao" required placeholder="seuemail@dominio.com">
+
+            <label for="telefone">Telefone</label>
+            <input type="tel" id="telefone" class="input-padrao" required placeholder="(XX) XXXXX-XXXX">
+
+            <label for="mensagem">Mensagem</label>
+            <textarea cols="70" rows="10" id="mensagem" class="input-padrao" required></textarea>
+
+            <fieldset>
+                <legend>Como prefere o nosso contato?</legend>
+
+                <label for="radio-email">
+                    <input type="radio" name="contato" value="email" id="radio-email">
+                    Email
+                </label>
+
+                <label for="radio-telefone">
+                    <input type="radio" name="contato" value="telefone" id="radio-telefone">
+                    Telefone
+                </label>
+
+                <label for="radio-whatsapp">
+                    <input type="radio" name="contato" value="whatsapp" id="radio-whatsapp" checked>
+                    WhatsApp
+                </label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Qual horário prefere para sua consulta?</legend>
+
+                <select>
+                    <option>Manhã</option>
+                    <option>Tarde</option>
+                    <option>Noite</option>
+                </select>
+            </fieldset>
+
+            <label>
+                <input type="checkbox" name="turno" class="checkbox" checked>
+                Gostaria de receber mensagens espirituais e novidades por e-mail?
+            </label>
+
+        888<input type="submit" value="Agendar Consulta" class="enviar">888
+            
+
+            <button type="submit" id="btnSubmit">Agendar Consulta</button>
+        </form>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Dia</th>
+                    <th>Horário</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Segunda</td>
+                    <td>10h - 19h</td>
+                </tr>
+
+                <tr>
+                    <td>Terça</td>
+                    <td>10h - 19h</td>
+                </tr>
+
+                <tr>
+                    <td>Quarta</td>
+                    <td>10h - 20h</td>
+                </tr>
+
+                <tr>
+                    <td>Quinta</td>
+                    <td>10h - 20h</td>
+                </tr>
+
+                <tr>
+                    <td>Sexta</td>
+                    <td>10h - 21h</td>
+                </tr>
+
+                <tr>
+                    <td>Sábado</td>
+                    <td>14h - 22h</td>
+                </tr>
+            </tbody>
+
+        </table>
+
+        <br>
+
+        <p>
+            Não realizamos consultas aos domingos e feriados espirituais.
+        </p>
+
+    </main>
+
+    <footer>
+        <img src="logotarot.png" alt="Logo Tarot Místico">
+
+        <p class="copyright">
+            &copy; Copyright Tarot Místico - 2026
+        </p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        // SUBSTITUA COMPLETA E EXATAMENTE COM AS CREDENCIAIS DO SEU PROJETO SUPABASE
+        // (Você encontra isso em Project Settings > API no painel do Supabase)
+        const SUPABASE_URL = "https://https://ofrpawsmltxmfesbgecv.supabase.co";
+        const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9mcnBhd3NtbHR4bWZlc2JnZWN2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY4NjYwMjIsImV4cCI6MjA5MjQ0MjAyMn0.4ftOG-eQX0gl_M2LX_XWCChj9ZAXsKc6OrUV_ScXyeU";
+
+        // Inicializa o cliente do Supabase
+        const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // Captura o formulário e o botão do HTML
+        const form = document.getElementById('lpForm');
+        const btnSubmit = document.getElementById('btnSubmit');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault(); // Impede a página de recarregar
+
+            // Desabilita o botão para evitar cliques duplicados durante o envio
+            btnSubmit.disabled = true;
+            btnSubmit.innerText = "Enviando...";
+
+            // Coleta os valores digitados nos inputs
+            const nomeCompleto = document.getElementById('nomesobrenome').value;
+            const emailContato = document.getElementById('email').value;
+            const telefoneContato = document.getElementById('telefone').value;
+            const mensagemContato = document.getElementById('mensagem').value;
+            const contatoMeio = document.getElementById('contato').value;
+            const turnoAtendimento = document.getElementById('turno').value;
+
+
+            try {
+                // Insere os dados na tabela do Supabase
+                // IMPORTANTE: Substitua 'nome_da_sua_tabela' pelo nome real da tabela criada no Supabase
+                const { data, error } = await _supabase
+                    .from('tarot')
+                    .insert([
+                        {
+                            nomet: nomeCompleto,
+                            emailt: emailContato,
+                            telefonet: telefoneContato,
+                            mensagemt: mensagemContato,
+                            contatot: contatoMeio,
+                            turnot: turnoAtendimento,
+
+                        }
+                    ]);
+
+                if (error) throw error;
+
+                // Sucesso!
+                alert('Cadastro realizado com sucesso!');
+                form.reset(); // Limpa os campos do formulário
+
+                // Opcional: Se você quiser liberar o download do PDF automaticamente após o cadastro:
+                // window.location.href = "seu-material-gratuito.pdf";
+
+            } catch (err) {
+                console.error("Erro ao salvar no Supabase:", err.message);
+                alert('Ocorreu um erro ao processar seu cadastro. Tente novamente.');
+            } finally {
+                // Reativa o botão após o término da operação
+                btnSubmit.disabled = false;
+                btnSubmit.innerText = "Garantir Meu Acesso";
+            }
+        });
+    </script>
+
+
+</body>
+
+</html>
+-->
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Contato - Tarot Místico</title>
+
+    <link rel="stylesheet" href="tarot.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="caixa">
+            <h1><img src="logotarot.png" alt="Logo Tarot Místico" width="300" height="300"></h1>
+
+            <nav>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="consultas.html">Consultas</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <form id="lpForm">
+
+            <label for="nomesobrenome">Nome e Sobrenome</label>
+            <input type="text" id="nomesobrenome" class="input-padrao" required>
+
+            <label for="email">E-mail</label>
+            <input type="email" id="email" class="input-padrao" required placeholder="seuemail@dominio.com">
+
+            <label for="telefone">Telefone</label>
+            <input type="tel" id="telefone" class="input-padrao" required placeholder="(XX) XXXXX-XXXX">
+
+            <label for="mensagem">Mensagem</label>
+            <textarea cols="70" rows="10" id="mensagem" class="input-padrao" required></textarea>
+
+            <fieldset>
+                <legend>Como prefere o nosso contato?</legend>
+
+                <label for="radio-email">
+                    <input type="radio" name="contato" value="email" id="radio-email">
+                    Email
+                </label>
+
+                <label for="radio-telefone">
+                    <input type="radio" name="contato" value="telefone" id="radio-telefone">
+                    Telefone
+                </label>
+
+                <label for="radio-whatsapp">
+                    <input type="radio" name="contato" value="whatsapp" id="radio-whatsapp" checked>
+                    WhatsApp
+                </label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Qual horário prefere para sua consulta?</legend>
+
+                <select id="turnoAtendimento">
+                    <option value="Manhã">Manhã</option>
+                    <option value="Tarde">Tarde</option>
+                    <option value="Noite">Noite</option>
+                </select>
+            </fieldset>
+
+            <label>
+                <input type="checkbox" id="newsletter" name="newsletter" class="checkbox" checked>
+                Gostaria de receber mensagens espirituais e novidades por e-mail?
+            </label>
+
+            <button type="submit" id="btnSubmit">Agendar Consulta</button>
+        </form>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Dia</th>
+                    <th>Horário</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Segunda</td>
+                    <td>10h - 19h</td>
+                </tr>
+
+                <tr>
+                    <td>Terça</td>
+                    <td>10h - 19h</td>
+                </tr>
+
+                <tr>
+                    <td>Quarta</td>
+                    <td>10h - 20h</td>
+                </tr>
+
+                <tr>
+                    <td>Quinta</td>
+                    <td>10h - 20h</td>
+                </tr>
+
+                <tr>
+                    <td>Sexta</td>
+                    <td>10h - 21h</td>
+                </tr>
+
+                <tr>
+                    <td>Sábado</td>
+                    <td>14h - 22h</td>
+                </tr>
+            </tbody>
+
+        </table>
+
+        <br>
+
+        <p>
+            Não realizamos consultas aos domingos e feriados espirituais.
+        </p>
+
+    </main>
+
+    <footer>
+        <img src="logotarot.png" alt="Logo Tarot Místico">
+
+        <p class="copyright">
+            &copy; Copyright Tarot Místico - 2026
+        </p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        // URL Corrigida (removido o https:// duplicado)
+        const SUPABASE_URL = "https://ofrpawsmltxmfesbgecv.supabase.co";
+        const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9mcnBhd3NtbHR4bWZlc2JnZWN2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY4NjYwMjIsImV4cCI6MjA5MjQ0MjAyMn0.4ftOG-eQX0gl_M2LX_XWCChj9ZAXsKc6OrUV_ScXyeU";
+
+        // Inicializa o cliente do Supabase
+        const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // Captura o formulário e o botão do HTML
+        const form = document.getElementById('lpForm');
+        const btnSubmit = document.getElementById('btnSubmit');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault(); // Impede a página de recarregar
+
+            // Desabilita o botão para evitar cliques duplicados
+            btnSubmit.disabled = true;
+            btnSubmit.innerText = "Enviando...";
+
+            // Coleta os valores digitados nos inputs
+            const nomeCompleto = document.getElementById('nomesobrenome').value;
+            const emailContato = document.getElementById('email').value;
+            const telefoneContato = document.getElementById('telefone').value;
+            const mensagemContato = document.getElementById('mensagem').value;
+            
+            // Correção para pegar o rádio selecionado (procura pelo que está :checked)
+            const contatoMeio = document.querySelector('input[name="contato"]:checked').value;
+            
+            // Correção para pegar o select do horário
+            const turnoAtendimento = document.getElementById('turnoAtendimento').value;
+
+            try {
+                // Insere os dados na tabela 'tarot' do Supabase
+                const { data, error } = await _supabase
+                    .from('tarot')
+                    .insert([
+                        {
+                            nomet: nomeCompleto,
+                            emailt: emailContato,
+                            telefonet: telefoneContato,
+                            mensagemt: mensagemContato,
+                            contatot: contatoMeio,
+                            turnot: turnoAtendimento
+                        }
+                    ]);
+
+                if (error) throw error;
+
+                // Sucesso!
+                alert('Cadastro realizado com sucesso!');
+                form.reset(); // Limpa os campos do formulário
+
+            } catch (err) {
+                console.error("Erro ao salvar no Supabase:", err.message);
+                alert('Ocorreu um erro ao processar seu cadastro. Tente novamente.');
+            } finally {
+                // Reativa o botão após o término da operação
+                btnSubmit.disabled = false;
+                btnSubmit.innerText = "Agendar Consulta";
+            }
+        });
+    </script>
+
+</body>
+
+</html>
